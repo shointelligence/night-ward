@@ -1,0 +1,252 @@
+/* 夜勤病棟：スタイル（ゲーム画面は常にダーク） */
+:root {
+  --bg: #000;
+  --fg: #d9d4c7;
+  --dim: #8a8577;
+  --line: #3a3530;
+  --accent: #6f8f6a;
+  --danger: #9b2b2b;
+  --panel: rgba(0, 0, 0, 0.9);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: var(--fg);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+#view {
+  display: block;
+  width: min(100vw, 177.78vh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  cursor: crosshair;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#gauges {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: min(220px, calc(100vw - 32px));
+}
+
+.g {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--dim);
+  text-shadow: 0 1px 2px #000;
+}
+.g span { width: 52px; flex: none; }
+.bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+#bSan { background: #7a3b3b; }
+#gBat.low .bar i { background: var(--danger); }
+
+#tapes {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font-size: 13px;
+  color: var(--dim);
+  text-shadow: 0 1px 2px #000;
+}
+
+#subtitle {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  transform: translateX(-50%);
+  width: min(720px, calc(100vw - 32px));
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: clamp(13px, 1.9vw, 16px);
+  line-height: 1.7;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#subtitle.show { opacity: 1; }
+
+#prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: #e8e2cf;
+  text-shadow: 0 1px 3px #000;
+  white-space: nowrap;
+}
+
+#veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  color: #a9a396;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- パネル（タイトル・一時停止・終了） ---------- */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 16px;
+  background: var(--panel);
+  text-align: center;
+  overflow-y: auto;
+}
+
+#title h1 {
+  margin: 0;
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: #e6dfcc;
+  text-shadow: 0 0 22px rgba(120, 20, 20, 0.45);
+}
+#title .sub {
+  margin: -8px 0 4px;
+  color: var(--dim);
+  letter-spacing: 0.3em;
+  font-size: 13px;
+}
+
+.warn {
+  max-width: 680px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #5a1f1f;
+  background: #120707;
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.warn-head { margin: 0 0 6px; color: #e0a39a; font-weight: 700; }
+.warn ul { margin: 0; padding-left: 1.2em; }
+.warn li { margin: 2px 0; }
+kbd {
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.mode {
+  max-width: 680px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  font-size: 14px;
+}
+.mode legend { padding: 0 6px; color: var(--dim); }
+.mode label { display: block; margin: 6px 0; cursor: pointer; }
+
+.agree { font-size: 14px; cursor: pointer; }
+.agree a { color: #b9c8b3; }
+
+button {
+  min-width: 180px;
+  padding: 12px 26px;
+  border: 1px solid #6b6258;
+  background: #1a1714;
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #2a251f; border-color: #9a8e7e; }
+button:focus-visible { outline: 2px solid #b9c8b3; outline-offset: 2px; }
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+button.ghost { background: transparent; color: var(--dim); }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+#end h2, #pause h2 {
+  margin: 0;
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+}
+#endText {
+  max-width: 640px;
+  white-space: pre-line;
+  line-height: 1.9;
+  color: #c9c3b3;
+}
+
+.help {
+  max-width: 680px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--dim);
+}
+
+/* ---------- 小さい画面向け ---------- */
+@media (max-width: 600px) {
+  .panel { padding: 16px; }
+  .warn { font-size: 12.5px; }
+  button { min-width: 0; width: 100%; max-width: 320px; }
+  .row { width: 100%; }
+  #tapes { font-size: 12px; top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #subtitle, .bar i { transition: none; }
+}
